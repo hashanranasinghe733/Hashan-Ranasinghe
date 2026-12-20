@@ -1,0 +1,320 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b55">
+<title>BS – Hashan Ranasinghe | Business Studies LMS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap');
+:root{
+ --navy:#102b55;--blue:#1769d2;--blue2:#3188f5;--sky:#eaf3ff;--pale:#f5f8fd;
+ --ink:#17243a;--muted:#718096;--line:#e5ebf3;--white:#fff;--green:#16865b;
+ --amber:#b7791f;--red:#c24141;--shadow:0 12px 34px rgba(16,43,85,.08);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pale);color:var(--ink);font-family:Inter,"Noto Sans Sinhala",Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.sinhala{font-family:"Noto Sans Sinhala",Inter,sans-serif}
+.app{min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}.brand-mark{height:42px;width:42px;border-radius:13px;background:linear-gradient(145deg,var(--blue),var(--navy));display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;box-shadow:0 7px 16px #1769d233}
+.brand-name{font-weight:800;letter-spacing:.7px;color:var(--navy);font-size:15px}.brand-sub{font-size:10px;letter-spacing:2.5px;color:var(--blue);font-weight:700;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:10px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:13px;transition:.2s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 14px #1769d226}.btn-light{background:var(--sky);color:var(--blue)}.btn-outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-danger{background:#fff0f0;color:var(--red)}
+.layout{display:flex;max-width:1600px;margin:auto;min-height:calc(100vh - 72px)}.sidebar{width:250px;background:#fff;border-right:1px solid var(--line);padding:24px 15px;flex-shrink:0;display:flex;flex-direction:column}
+.side-label{font-size:10px;letter-spacing:1.7px;color:#9aa6b7;font-weight:800;padding:10px 12px}.nav-btn{display:flex;align-items:center;gap:12px;padding:12px;border:0;background:transparent;text-align:left;width:100%;border-radius:10px;color:#607087;font-weight:600;font-size:13px;margin:2px 0}.nav-btn .ico{width:20px;text-align:center;font-size:16px}.nav-btn:hover,.nav-btn.active{background:var(--sky);color:var(--blue)}.side-bottom{margin-top:auto;padding:12px;background:#f5f8fd;border-radius:13px;font-size:11px;color:var(--muted);line-height:1.6}
+.main{flex:1;min-width:0;padding:30px 4%;max-width:1350px;margin:0 auto}.mobile-menu{display:none}.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;color:var(--blue);font-weight:800;margin-bottom:8px}.page-head h1{margin:0;font-size:27px;color:var(--navy);letter-spacing:-.7px}.page-head p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.hero{background:linear-gradient(115deg,#102b55,#1769d2 72%,#3e98f7);border-radius:20px;padding:30px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:24px}.hero:after{content:"BS";position:absolute;right:6%;top:-42px;font-size:190px;font-weight:800;color:#ffffff0c;letter-spacing:-15px}.hero-content{position:relative;z-index:1;max-width:650px}.hero-tag{font-size:10px;letter-spacing:2px;font-weight:800;color:#b8d8ff}.hero h2{font-size:26px;margin:12px 0 8px;line-height:1.35}.hero p{color:#d9e9ff;font-size:13px;line-height:1.8;max-width:540px}.hero .btn{margin-top:8px;background:#fff;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat,.card,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 16px #102b5506}.stat{padding:17px}.stat-top{display:flex;justify-content:space-between;align-items:center}.stat-icon{height:36px;width:36px;border-radius:11px;background:var(--sky);display:grid;place-items:center;font-size:17px}.stat-value{font-size:25px;font-weight:800;color:var(--navy);margin:13px 0 4px}.stat-label{font-size:11px;color:var(--muted);font-weight:600}
+.section-row{display:flex;justify-content:space-between;align-items:center;margin:27px 0 13px}.section-row h3{font-size:16px;color:var(--navy);margin:0}.text-link{border:0;background:none;color:var(--blue);font-size:12px;font-weight:700}
+.card{padding:18px;transition:.2s}.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}.card-icon{height:43px;width:43px;border-radius:13px;background:var(--sky);display:grid;place-items:center;font-size:20px;margin-bottom:13px}.card h3{font-size:14px;color:var(--navy);margin:0 0 7px}.card p{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 14px}.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{display:inline-flex;align-items:center;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:800;background:#edf4ff;color:var(--blue)}.pill.green{background:#e8f7f0;color:var(--green)}.pill.amber{background:#fff6e6;color:var(--amber)}.pill.red{background:#fff0f0;color:var(--red)}
+.panel{padding:20px}.panel h3{font-size:15px;margin:0 0 15px;color:var(--navy)}.list-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.list-row:last-child{border:0}.list-icon{width:38px;height:38px;border-radius:11px;background:#f0f5fc;display:grid;place-items:center;flex-shrink:0}.list-main{flex:1;min-width:0}.list-main strong{display:block;font-size:12px;color:var(--ink)}.list-main small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.muted{color:var(--muted)}.small{font-size:11px}
+.progress{height:7px;border-radius:10px;background:#eaf0f7;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#54a5ff);border-radius:10px}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:11px}th{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8290a3;background:#f9fbfe}td{color:#43536a}tr:last-child td{border-bottom:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}.field label{font-size:11px;font-weight:700;color:#53647b}.field input,.field select,.field textarea{width:100%;border:1px solid #dce4ef;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);font-size:12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769d215}.field textarea{min-height:90px;resize:vertical}.field small{color:var(--muted);font-size:10px}.full{grid-column:1/-1}.empty{padding:35px;text-align:center;color:var(--muted);font-size:12px}
+.class-card{background:linear-gradient(135deg,#fff,#f2f7ff);border:1px solid #dce9fb;border-radius:15px;padding:18px}.class-card h3{font-size:15px;color:var(--navy);margin:10px 0 5px}.class-card p{font-size:11px;color:var(--muted);line-height:1.6}
+.modal-backdrop{position:fixed;inset:0;background:#07172db8;display:none;align-items:center;justify-content:center;padding:18px;z-index:60}.modal-backdrop.show{display:flex}.modal{width:min(510px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:24px;box-shadow:0 25px 80px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{font-size:19px;color:var(--navy);margin:0}.close{border:0;background:#f0f4f9;border-radius:8px;width:31px;height:31px;font-size:18px}
+.toast{position:fixed;bottom:22px;right:22px;background:#102b55;color:#fff;padding:13px 18px;border-radius:11px;font-size:12px;box-shadow:var(--shadow);z-index:100;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}
+.quiz-option{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;font-size:12px;cursor:pointer}.quiz-option:has(input:checked){border-color:var(--blue);background:var(--sky)}
+.profile-chip{display:flex;align-items:center;gap:9px}.avatar{width:34px;height:34px;border-radius:50%;background:#dcecff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:12px}.user-name{font-size:11px;font-weight:700;color:var(--navy)}.user-role{font-size:9px;color:var(--muted);margin-top:2px}
+.mobile-nav{display:none}.notice{background:#fff8e8;border:1px solid #f4e2b8;color:#855d18;padding:12px 14px;border-radius:11px;font-size:11px;line-height:1.6;margin-bottom:18px}
+footer{padding:28px 0 8px;text-align:center;color:#9aa6b7;font-size:10px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:220px}.main{padding:25px 3%}}
+@media(max-width:720px){.topbar{height:62px;padding:0 4%}.brand-mark{width:37px;height:37px}.brand-name{font-size:12px}.brand-sub{font-size:8px}.top-actions .btn{padding:9px 11px;font-size:11px}.top-actions .profile-chip{display:none}.layout{display:block}.sidebar{display:none}.main{padding:22px 4% 90px}.mobile-menu{display:inline-flex}.page-head h1{font-size:22px}.hero{padding:24px 20px}.hero h2{font-size:21px}.hero:after{font-size:130px;right:-5%}.grid,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid-2{grid-template-columns:1fr}.stat{padding:13px}.stat-value{font-size:21px}.card{padding:14px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30;justify-content:space-around;padding:7px 3% calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #102b550a}.mobile-nav button{border:0;background:none;color:#8090a5;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px}.mobile-nav button span{font-size:18px}.mobile-nav button.active{color:var(--blue);font-weight:800}.page-head{margin-bottom:18px}.page-head .btn{font-size:10px;padding:9px 10px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.top-actions .btn-light{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand" onclick="showPage('dashboard')">
+  <div class="brand-mark">BS</div><div><div class="brand-name">HASHAN RANASINGHE</div><div class="brand-sub">BUSINESS STUDIES</div></div>
+ </div>
+ <div class="top-actions">
+  <button class="btn btn-light" onclick="showToast('මෙය demonstration website එකකි.')">Help</button>
+  <div class="profile-chip"><div class="avatar" id="topAvatar">HR</div><div><div class="user-name" id="topName">Guest Student</div><div class="user-role" id="topRole">Student Account</div></div></div>
+  <button class="btn btn-outline" id="loginTop" onclick="openModal('loginModal')">Login</button>
+  <button class="btn btn-primary" id="logoutTop" style="display:none" onclick="logout()">Logout</button>
+ </div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="side-label">LEARNING SPACE</div>
+ <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')"><span class="ico">⌂</span> Dashboard</button>
+ <button class="nav-btn" data-page="classes" onclick="showPage('classes')"><span class="ico">▦</span> Classes</button>
+ <button class="nav-btn" data-page="monthly" onclick="showPage('monthly')"><span class="ico">◷</span> Monthly Package</button>
+ <button class="nav-btn" data-page="lessons" onclick="showPage('lessons')"><span class="ico">▶</span> Lesson Pack</button>
+ <button class="nav-btn" data-page="files" onclick="showPage('files')"><span class="ico">▤</span> Files</button>
+ <button class="nav-btn" data-page="quiz" onclick="showPage('quiz')"><span class="ico">✓</span> Quiz Panel</button>
+ <button class="nav-btn" data-page="papers" onclick="showPage('papers')"><span class="ico">▧</span> Written Papers</button>
+ <button class="nav-btn" data-page="scoreboard" onclick="showPage('scoreboard')"><span class="ico">♛</span> Scoreboard</button>
+ <div class="side-label" style="margin-top:15px">ACCOUNT</div>
+ <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span class="ico">◉</span> My Profile</button>
+ <button class="nav-btn" data-page="admin" id="adminNav" style="display:none" onclick="showPage('admin')"><span class="ico">⚙</span> Admin Panel</button>
+ <div class="side-bottom"><b>BS Learning Platform</b><br>ඔබගේ Business Studies ගමනට ශක්තිමත් සහයක්.<br><span style="color:#9aa6b7">© 2026 Hashan Ranasinghe</span></div>
+</aside>
+<main class="main">
+<section class="page active" id="page-dashboard">
+ <div class="hero"><div class="hero-content"><div class="hero-tag">WELCOME TO YOUR LEARNING SPACE</div><h2 class="sinhala" id="welcomeText">ආයුබෝවන්! අදත් ඔබගේ Business Studies දැනුම වැඩිදියුණු කරගමු.</h2><p>Learn with a clear plan. Practise consistently. Improve your results. ඔබගේ ඉගෙනුම් කටයුතු සියල්ල එකම ස්ථානයකින් කළමනාකරණය කරගන්න.</p><button class="btn" onclick="showPage('classes')">Explore Classes →</button></div></div>
+ <div class="grid">
+  <div class="stat"><div class="stat-top"><span class="stat-label">MY CLASS</span><span class="stat-icon">🎓</span></div><div class="stat-value" style="font-size:18px" id="statClass">Not Assigned</div><div class="stat-label">Your registered class</div></div>
+  <div class="stat"><div class="stat-top"><span class="stat-label">QUIZZES COMPLETED</span><span class="stat-icon">✓</span></div><div class="stat-value" id="statQuiz">0</div><div class="stat-label">Keep practising</div></div>
+  <div class="stat"><div class="stat-top"><span class="stat-label">PAPERS SUBMITTED</span><span class="stat-icon">▤</span></div><div class="stat-value" id="statPapers">0</div><div class="stat-label">Written paper practice</div></div>
+  <div class="stat"><div class="stat-top"><span class="stat-label">AVERAGE SCORE</span><span class="stat-icon">↗</span></div><div class="stat-value" id="statAverage">--</div><div class="stat-label">Your learning performance</div></div>
+ </div>
+ <div class="section-row"><h3>Learning Centre</h3><span class="small muted">Your study tools</span></div>
+ <div class="grid grid-3">
+  <div class="card"><div class="card-icon">◷</div><h3>Monthly Package</h3><p>අදාළ මාසයේ පන්ති සහ ඉගෙනුම් පහසුකම් සඳහා අයදුම් කරන්න.</p><div class="card-foot"><span class="pill">Packages</span><button class="text-link" onclick="showPage('monthly')">View →</button></div></div>
+  <div class="card"><div class="card-icon">▶</div><h3>Classes & Recordings</h3><p>Recorded lessons සහ upcoming live classes වෙත පිවිසෙන්න.</p><div class="card-foot"><span class="pill">Video lessons</span><button class="text-link" onclick="showPage('classes')">View →</button></div></div>
+  <div class="card"><div class="card-icon">▤</div><h3>Lesson Pack & Files</h3><p>Smart Notes, Short Notes සහ lesson resources ලබාගන්න.</p><div class="card-foot"><span class="pill">Resources</span><button class="text-link" onclick="showPage('lessons')">View →</button></div></div>
+  <div class="card"><div class="card-icon">✓</div><h3>Quiz Panel</h3><p>ඔබගේ දැනුම පරීක්ෂා කරගෙන ප්‍රගතිය මැන බලන්න.</p><div class="card-foot"><span class="pill">Practice</span><button class="text-link" onclick="showPage('quiz')">Start →</button></div></div>
+  <div class="card"><div class="card-icon">▧</div><h3>Written Papers</h3><p>ලබාදී ඇති ප්‍රශ්න පත්‍ර සම්පූර්ණ කර පිළිතුරු upload කරන්න.</p><div class="card-foot"><span class="pill">Assignments</span><button class="text-link" onclick="showPage('papers')">View →</button></div></div>
+  <div class="card"><div class="card-icon">♛</div><h3>Scoreboard</h3><p>ඔබගේ marks සහ class performance පරීක්ෂා කරන්න.</p><div class="card-foot"><span class="pill">Performance</span><button class="text-link" onclick="showPage('scoreboard')">View →</button></div></div>
+ </div>
+ <div class="section-row"><h3>Latest Updates</h3><button class="text-link" onclick="showToast('ඔබගේ notifications මෙහි පෙන්වනු ඇත.')">View all</button></div>
+ <div class="panel"><div class="list-row"><div class="list-icon">📢</div><div class="list-main"><strong>Welcome to BS Learning Platform</strong><small>ඔබගේ class එක තෝරාගෙන account එකක් සාදාගන්න. • Platform update</small></div><span class="pill green">New</span></div><div class="list-row"><div class="list-icon">📚</div><div class="list-main"><strong>Study consistently</strong><small>Daily revision සහ paper practice ඔබගේ ප්‍රතිඵල වැඩිදියුණු කරයි.</small></div><span class="pill">Tip</span></div></div>
+</section>
+
+<section class="page" id="page-classes">
+ <div class="page-head"><div><div class="eyebrow">LEARNING PROGRAMMES</div><h1>Available Classes</h1><p class="sinhala">ඔබට අදාළ Class එක තෝරාගෙන Registration සම්පූර්ණ කරන්න.</p></div><button class="btn btn-primary" onclick="openModal('registerModal')">+ Register Now</button></div>
+ <div class="grid grid-3" id="classGrid"></div>
+ <div class="notice" style="margin-top:18px">සටහන: මෙම demo version එකේ registration දත්ත මෙම browser එකේ පමණක් තාවකාලිකව save වේ. සැබෑ student accounts සඳහා secure backend එකක් අවශ්‍ය වේ.</div>
+</section>
+
+<section class="page" id="page-monthly">
+ <div class="page-head"><div><div class="eyebrow">PAYMENT & ACCESS</div><h1>Monthly Package</h1><p class="sinhala">අදාළ මාසයේ package එක තෝරාගෙන අයදුම්පත ඉදිරිපත් කරන්න.</p></div></div>
+ <div class="grid grid-3" id="monthlyGrid"></div>
+ <div class="section-row"><h3>My Applications</h3></div><div class="table-wrap"><table><thead><tr><th>Package</th><th>Submitted Date</th><th>Application ID</th><th>Status</th></tr></thead><tbody id="monthlyApplications"><tr><td colspan="4" class="empty">No applications yet.</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="page-lessons">
+ <div class="page-head"><div><div class="eyebrow">STRUCTURED LEARNING</div><h1>Lesson Packs</h1><p class="sinhala">සම්පූර්ණ පාඩම් ඒකක සහ විශේෂ Revision Packs.</p></div></div>
+ <div class="grid grid-3" id="lessonGrid"></div>
+ <div class="section-row"><h3>My Lesson Pack Applications</h3></div><div class="table-wrap"><table><thead><tr><th>Lesson Pack</th><th>Date</th><th>Application ID</th><th>Status</th></tr></thead><tbody id="lessonApplications"><tr><td colspan="4" class="empty">No applications yet.</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="page-files">
+ <div class="page-head"><div><div class="eyebrow">STUDY MATERIALS</div><h1>Learning Files</h1><p class="sinhala">ඔබගේ අධ්‍යයන කටයුතු සඳහා අවශ්‍ය notes සහ papers.</p></div></div>
+ <div class="grid grid-3" id="filesGrid"></div>
+</section>
+
+<section class="page" id="page-quiz">
+ <div class="page-head"><div><div class="eyebrow">TEST YOUR KNOWLEDGE</div><h1>Quiz Panel</h1><p class="sinhala">කෙටි ප්‍රශ්නාවලි මගින් ඔබගේ දැනුම පරීක්ෂා කරගන්න.</p></div></div>
+ <div class="grid grid-2" id="quizGrid"></div>
+ <div class="section-row"><h3>My Quiz Results</h3></div><div class="table-wrap"><table><thead><tr><th>Quiz</th><th>Score</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="quizResults"><tr><td colspan="4" class="empty">No quiz attempts yet.</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="page-papers">
+ <div class="page-head"><div><div class="eyebrow">WRITTEN PRACTICE</div><h1>Written Papers</h1><p class="sinhala">Paper එක සම්පූර්ණ කර පිළිතුරු පැහැදිලි ඡායාරූප හෝ PDF එකක් ලෙස upload කරන්න.</p></div></div>
+ <div class="grid grid-2" id="paperGrid"></div>
+ <div class="section-row"><h3>My Submissions</h3></div><div class="table-wrap"><table><thead><tr><th>Assignment</th><th>Submission ID</th><th>Submitted Date</th><th>Status</th></tr></thead><tbody id="paperSubmissions"><tr><td colspan="4" class="empty">No submissions yet.</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="page-scoreboard">
+ <div class="page-head"><div><div class="eyebrow">TRACK YOUR PROGRESS</div><h1>Scoreboard</h1><p class="sinhala">ඔබගේ ප්‍රතිඵල සහ ඉගෙනුම් ප්‍රගතිය.</p></div></div>
+ <div class="grid">
+  <div class="stat"><div class="stat-label">QUIZZES COMPLETED</div><div class="stat-value" id="scoreQuizzes">0</div></div>
+  <div class="stat"><div class="stat-label">PAPERS SUBMITTED</div><div class="stat-value" id="scorePapers">0</div></div>
+  <div class="stat"><div class="stat-label">AVERAGE QUIZ SCORE</div><div class="stat-value" id="scoreAvg">--</div></div>
+  <div class="stat"><div class="stat-label">LEARNING PROGRESS</div><div class="stat-value">In progress</div></div>
+ </div>
+ <div class="panel" style="margin-top:18px"><h3>My Performance</h3><div class="small muted">Quiz average</div><div class="progress"><span id="scoreProgress" style="width:0%"></span></div><p class="small muted sinhala" style="margin-top:13px">නිතිපතා practice කිරීමෙන් ඔබගේ ලකුණු වැඩිදියුණු කරගත හැකිය.</p></div>
+ <div class="section-row"><h3>Class Leaderboard</h3><span class="pill amber">Demo data</span></div>
+ <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Student</th><th>Class</th><th>Average</th></tr></thead><tbody><tr><td>🥇 1</td><td>Student A</td><td>2027 A/L Theory</td><td>92%</td></tr><tr><td>🥈 2</td><td>Student B</td><td>2027 A/L Theory</td><td>88%</td></tr><tr><td>🥉 3</td><td>Student C</td><td>2027 A/L Theory</td><td>84%</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="page-profile">
+ <div class="page-head"><div><div class="eyebrow">ACCOUNT SETTINGS</div><h1>My Profile</h1><p>View your account information.</p></div></div>
+ <div class="panel" style="max-width:650px"><div class="profile-chip" style="margin-bottom:22px"><div class="avatar" id="profileAvatar" style="width:55px;height:55px;font-size:18px">GS</div><div><div class="user-name" id="profileName" style="font-size:15px">Guest Student</div><div class="user-role" id="profileClass">No class selected</div></div></div>
+ <div class="form-grid"><div class="field"><label>Full Name</label><input id="profileFullName" readonly placeholder="Not registered"></div><div class="field"><label>Mobile Number</label><input id="profileMobile" readonly placeholder="Not registered"></div><div class="field full"><label>Assigned Class</label><input id="profileAssignedClass" readonly placeholder="Not assigned"></div></div>
+ <button class="btn btn-primary" onclick="openModal('registerModal')">Create / Update Demo Account</button></div>
+</section>
+
+<section class="page" id="page-admin">
+ <div class="page-head"><div><div class="eyebrow">PLATFORM CONTROL CENTRE</div><h1>Admin Dashboard</h1><p>Manage students, applications, learning materials and assessments.</p></div><span class="pill green">Demo Admin</span></div>
+ <div class="notice">Demo administrator access is for preview only. Real admin access must be protected by server-side authentication and permissions.</div>
+ <div class="grid">
+  <div class="stat"><div class="stat-label">REGISTERED STUDENTS</div><div class="stat-value" id="adminStudents">0</div></div>
+  <div class="stat"><div class="stat-label">PENDING APPLICATIONS</div><div class="stat-value" id="adminPending">0</div></div>
+  <div class="stat"><div class="stat-label">QUIZ ATTEMPTS</div><div class="stat-value" id="adminAttempts">0</div></div>
+  <div class="stat"><div class="stat-label">PAPER SUBMISSIONS</div><div class="stat-value" id="adminSubmissions">0</div></div>
+ </div>
+ <div class="section-row"><h3>Student Management</h3><button class="btn btn-light" onclick="renderAdmin()">Refresh</button></div>
+ <div class="table-wrap"><table><thead><tr><th>Student</th><th>Mobile</th><th>Class</th><th>Action</th></tr></thead><tbody id="adminStudentRows"></tbody></table></div>
+ <div class="section-row"><h3>Application Management</h3></div>
+ <div class="table-wrap"><table><thead><tr><th>Type</th><th>Student</th><th>Package</th><th>Application ID</th><th>Status / Action</th></tr></thead><tbody id="adminApplicationRows"></tbody></table></div>
+ <div class="section-row"><h3>Content Management</h3></div>
+ <div class="grid grid-3">
+  <div class="card"><div class="card-icon">📚</div><h3>Lesson Management</h3><p>Add and organise lesson playlists and recorded classes.</p><button class="btn btn-light" onclick="showToast('Demo: connect database to manage lessons.')">Manage Lessons</button></div>
+  <div class="card"><div class="card-icon">✓</div><h3>Quiz Management</h3><p>Create quizzes, questions, deadlines and marking rules.</p><button class="btn btn-light" onclick="showToast('Demo: quiz management requires backend.')">Manage Quizzes</button></div>
+  <div class="card"><div class="card-icon">▤</div><h3>File Management</h3><p>Upload and assign learning resources to classes.</p><button class="btn btn-light" onclick="showToast('Demo: secure file storage is not connected.')">Manage Files</button></div>
+ </div>
+</section>
+<footer>BS – HASHAN RANASINGHE · BUSINESS STUDIES · Learning with purpose.</footer>
+</main>
+</div>
+<nav class="mobile-nav">
+ <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button>
+ <button data-page="classes" onclick="showPage('classes')"><span>▦</span>Classes</button>
+ <button data-page="quiz" onclick="showPage('quiz')"><span>✓</span>Quiz</button>
+ <button data-page="papers" onclick="showPage('papers')"><span>▧</span>Papers</button>
+ <button data-page="profile" onclick="showPage('profile')"><span>◉</span>Profile</button>
+</nav>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-backdrop" id="loginModal"><div class="modal"><div class="modal-head"><h2>Student Login</h2><button class="close" onclick="closeModal('loginModal')">×</button></div>
+ <p class="small muted sinhala">ඔබගේ mobile number සහ password භාවිතයෙන් Login වන්න.</p>
+ <div class="field"><label>Mobile Number</label><input id="loginMobile" type="tel" placeholder="07X XXX XXXX"></div>
+ <div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="Enter password"></div>
+ <button class="btn btn-primary" style="width:100%" onclick="login()">Login</button>
+ <div style="display:flex;justify-content:space-between;margin-top:15px"><button class="text-link" onclick="closeModal('loginModal');openModal('registerModal')">Create an account</button><button class="text-link" onclick="showToast('Demo: OTP password recovery is not connected.')">Forgot Password?</button></div>
+ <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px"><div class="small muted" style="margin-bottom:9px">Preview access</div><button class="btn btn-light" onclick="demoLogin('student')">Continue as Demo Student</button> <button class="btn btn-outline" onclick="demoLogin('admin')">Admin Preview</button></div>
+ </div></div>
+
+<!-- REGISTRATION MODAL -->
+<div class="modal-backdrop" id="registerModal"><div class="modal"><div class="modal-head"><h2>Student Registration</h2><button class="close" onclick="closeModal('registerModal')">×</button></div>
+ <p class="small muted sinhala">ඔබට අදාළ Class එක තෝරාගෙන ඔබගේ Account එක සාදාගන්න.</p>
+ <div class="field"><label>Full Name</label><input id="regName" placeholder="Enter your full name"></div>
+ <div class="field"><label>Mobile Phone Number</label><input id="regMobile" type="tel" placeholder="07X XXX XXXX"></div>
+ <div class="field"><label>Select Class</label><select id="regClass"><option value="">Select your class</option></select></div>
+ <div class="field"><label>Password</label><input id="regPassword" type="password" placeholder="Minimum 6 characters"></div>
+ <div class="field"><label>Confirm Password</label><input id="regConfirm" type="password" placeholder="Re-enter password"></div>
+ <div class="small muted" style="line-height:1.6;margin:2px 0 15px">Password එකේ uppercase, lowercase, number සහ special character තිබිය යුතුය. (Demo validation)</div>
+ <button class="btn btn-primary" style="width:100%" onclick="registerStudent()">Create Account</button>
+ </div></div>
+
+<!-- APPLICATION MODAL -->
+<div class="modal-backdrop" id="applicationModal"><div class="modal"><div class="modal-head"><h2 id="applicationTitle">Package Application</h2><button class="close" onclick="closeModal('applicationModal')">×</button></div>
+ <p class="small muted sinhala">අයදුම්පතේ විස්තර නිවැරදිව ඇතුළත් කර payment receipt එක upload කරන්න.</p>
+ <input type="hidden" id="appType"><input type="hidden" id="appItem">
+ <div class="field"><label>Student Full Name</label><input id="appStudent" placeholder="Student name"></div>
+ <div class="field"><label>Parent / Guardian Full Name</label><input id="appParent" placeholder="Parent or guardian name"></div>
+ <div class="field"><label>Home Address</label><textarea id="appAddress" placeholder="Enter your home address"></textarea></div>
+ <div class="field"><label>Contact Telephone Number</label><input id="appPhone" type="tel" placeholder="Contact number"></div>
+ <div class="field"><label>Payment Receipt</label><input id="appReceipt" type="file" accept=".jpg,.jpeg,.png,.pdf"><small>JPG, PNG or PDF (demo file selection only)</small></div>
+ <div class="field"><label>Special Requirements (Optional)</label><textarea id="appNotes" placeholder="Any additional information"></textarea></div>
+ <button class="btn btn-primary" style="width:100%" onclick="submitApplication()">Submit Application</button>
+ </div></div>
+
+<!-- QUIZ MODAL -->
+<div class="modal-backdrop" id="quizModal"><div class="modal"><div class="modal-head"><h2 id="quizTitle">Quick Quiz</h2><button class="close" onclick="closeModal('quizModal')">×</button></div>
+ <div id="quizContent"></div></div></div>
+
+<!-- PAPER MODAL -->
+<div class="modal-backdrop" id="paperModal"><div class="modal"><div class="modal-head"><h2 id="paperTitle">Submit Written Paper</h2><button class="close" onclick="closeModal('paperModal')">×</button></div>
+ <p class="small muted sinhala">සම්පූර්ණ කළ පිළිතුරු PDF හෝ images ලෙස upload කරන්න.</p>
+ <input type="hidden" id="paperItem">
+ <div class="field"><label>Student Name</label><input id="paperStudent" placeholder="Your name"></div>
+ <div class="field"><label>Answer Sheet (PDF / JPG / PNG)</label><input id="paperFile" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple></div>
+ <div class="field"><label>Comment (Optional)</label><textarea id="paperComment" placeholder="Add a note for the teacher"></textarea></div>
+ <button class="btn btn-primary" style="width:100%" onclick="submitPaper()">Submit Answers</button>
+ </div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+const classes = ["2027 A/L Theory","2027 A/L Revision","2028 A/L Theory","2028 A/L Revision","2029 A/L Theory","2029 A/L Revision"];
+const monthlyPackages = [
+ {name:"January Monthly Package",desc:"January මාසයට අදාළ lessons, notes සහ class resources.",price:"Rs. 1,500",tag:"Monthly"},
+ {name:"February Monthly Package",desc:"February මාසයේ learning materials සහ class access.",price:"Rs. 1,500",tag:"Monthly"},
+ {name:"March Monthly Package",desc:"March මාසයේ lessons සහ practice resources.",price:"Rs. 1,500",tag:"Monthly"}
+];
+const lessonPacks = [
+ {name:"Unit 01 – Complete Lesson Pack",desc:"Introduction to Business – Smart Notes, Short Notes සහ lesson papers.",price:"Rs. 750"},
+ {name:"Unit 02 – Complete Lesson Pack",desc:"Business Environment – Theory notes සහ practice materials.",price:"Rs. 750"},
+ {name:"Special Revision Pack",desc:"විභාගයට පෙර වැදගත් theory areas සහ revision resources.",price:"Rs. 1,000"}
+];
+const fileItems = [
+ ["Smart Notes","Concise notes with important exam points.","📘","12 files"],
+ ["Short Notes","Quick revision notes for important topics.","📝","18 files"],
+ ["Lesson Papers","Topic-based lesson practice papers.","📄","10 papers"],
+ ["Model Papers","Model questions for exam preparation.","📑","06 papers"],
+ ["MCQ Papers","Multiple-choice question practice.","✓","15 papers"],
+ ["Answer Sheets","Suggested answers and marking guidance.","🗂️","08 files"]
+];
+const quizzes = [
+ {title:"Introduction to Business – Quiz 01",topic:"Unit 01 · Business Basics",time:"10 minutes",questions:[
+  {q:"Which of the following best describes a business?",o:["An activity that creates goods or services to satisfy needs and wants","Only a government activity","An activity without any objective","Only a charitable activity"],a:0},
+  {q:"Which is a primary business objective?",o:["Avoiding customers","Creating customer value","Stopping innovation","Eliminating all resources"],a:1},
+  {q:"Which resource is commonly known as human resource?",o:["Buildings","Money","Employees","Machinery"],a:2}
+ ]},
+ {title:"Business Environment – Quiz 01",topic:"Unit 02 · Business Environment",time:"10 minutes",questions:[
+  {q:"Which is an element of the external business environment?",o:["Organisational culture","Employee skills","Government policy","Internal procedures"],a:2},
+  {q:"A change in consumer income belongs mainly to which environment?",o:["Economic","Natural","Internal","Technological"],a:0}
+ ]}
+];
+const papers = [
+ {title:"Unit 01 – Lesson Paper",desc:"Introduction to Business · Short structured questions",marks:25,due:"Available now"},
+ {title:"Unit 02 – Theory Practice",desc:"Business Environment · Essay and short questions",marks:50,due:"Available now"}
+];
+let currentUser = null, currentQuiz = null, appData = JSON.parse(localStorage.getItem("bs_demo_apps")||"[]"), quizData=JSON.parse(localStorage.getItem("bs_demo_quizzes")||"[]"), paperData=JSON.parse(localStorage.getItem("bs_demo_papers")||"[]"), students=JSON.parse(localStorage.getItem("bs_demo_students")||"[]");
+function save(){localStorage.setItem("bs_demo_apps",JSON.stringify(appData));localStorage.setItem("bs_demo_quizzes",JSON.stringify(quizData));localStorage.setItem("bs_demo_papers",JSON.stringify(paperData));localStorage.setItem("bs_demo_students",JSON.stringify(students))}
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
+function openModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+page).classList.add("active");document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="admin")renderAdmin();if(page==="scoreboard")renderStats();window.scrollTo({top:0,behavior:"smooth"})}
+function init(){
+ document.getElementById("regClass").innerHTML='<option value="">Select your class</option>'+classes.map(c=>`<option>${c}</option>`).join("");
+ renderClasses();renderPackages();renderLessons();renderFiles();renderQuizzes();renderPapers();renderApplications();renderStats();
+}
+function renderClasses(){document.getElementById("classGrid").innerHTML=classes.map((c,i)=>`<div class="class-card"><span class="pill">${i<2?"2027 A/L":i<4?"2028 A/L":"2029 A/L"}</span><h3>${c}</h3><p>Structured Business Studies learning programme with lessons, notes, quizzes and paper practice.</p><button class="btn btn-primary" onclick="chooseClass('${c}')">Register for this class →</button></div>`).join("")}
+function chooseClass(c){document.getElementById("regClass").value=c;openModal("registerModal")}
+function renderPackages(){document.getElementById("monthlyGrid").innerHTML=monthlyPackages.map((p,i)=>`<div class="card"><div class="card-icon">◷</div><span class="pill">Monthly Package</span><h3 style="margin-top:12px">${p.name}</h3><p>${p.desc}</p><div style="font-size:19px;font-weight:800;color:var(--navy);margin:13px 0">${p.price}</div><button class="btn btn-primary" onclick="applyFor('monthly',${i})">Apply Now</button></div>`).join("")}
+function renderLessons(){document.getElementById("lessonGrid").innerHTML=lessonPacks.map((p,i)=>`<div class="card"><div class="card-icon">📚</div><span class="pill">Lesson Pack</span><h3 style="margin-top:12px">${p.name}</h3><p>${p.desc}</p><div style="font-size:19px;font-weight:800;color:var(--navy);margin:13px 0">${p.price}</div><button class="btn btn-primary" onclick="applyFor('lesson',${i})">Apply for Pack</button></div>`).join("")}
+function renderFiles(){document.getElementById("filesGrid").innerHTML=fileItems.map(f=>`<div class="card"><div class="card-icon">${f[2]}</div><h3>${f[0]}</h3><p>${f[1]}</p><div class="card-foot"><span class="pill">${f[3]}</span><button class="text-link" onclick="showToast('මෙම demo එකේ file download links සම්බන්ධ කර නැත.')">Open →</button></div></div>`).join("")}
+function renderQuizzes(){document.getElementById("quizGrid").innerHTML=quizzes.map((q,i)=>`<div class="card"><div class="card-icon">✓</div><span class="pill green">Available</span><h3 style="margin-top:12px">${q.title}</h3><p>${q.topic}<br>${q.questions.length} Questions · ${q.time}</p><div class="card-foot"><span class="small muted">Auto-marked demo quiz</span><button class="btn btn-primary" onclick="startQuiz(${i})">Start Quiz</button></div></div>`).join("")}
+function renderPapers(){document.getElementById("paperGrid").innerHTML=papers.map((p,i)=>`<div class="card"><div class="card-icon">▧</div><span class="pill amber">${p.due}</span><h3 style="margin-top:12px">${p.title}</h3><p>${p.desc}</p><div class="card-foot"><span class="small muted">Total Marks: ${p.marks}</span><button class="btn btn-primary" onclick="openPaper(${i})">Submit Paper</button></div></div>`).join("")}
+function registerStudent(){
+ const name=document.getElementById("regName").value.trim(),mobile=document.getElementById("regMobile").value.trim(),cl=document.getElementById("regClass").value,pw=document.getElementById("regPassword").value,cf=document.getElementById("regConfirm").value;
+ if(!name||!mobile||!cl||!pw||!cf){showToast("කරුණාකර සියලුම අත්‍යවශ්‍ය තොරතුරු පුරවන්න.");return}
+ if(!/^07\d{8}$/.test(mobile.replace(/\s/g,""))){showToast("නිවැරදි Sri Lankan mobile number එකක් ඇතුළත් කරන්න.");return}
+ if(students.some(s=>s.mobile===mobile)){showToast("මෙම mobile number එක දැනටමත් භාවිතා කර ඇත.");return}
+ if(pw.length<6||!/[A-Z]/.test(pw)||!/[a-z]/.test(pw)||!/[0-9]/.test(pw)||!/[!@#$%^&*(),.?":{}|<>]/.test(pw)){showToast("Password එකේ uppercase, lowercase, number සහ special character තිබිය යුතුය.");return}
+ if(pw!==cf){showToast("Passwords do not match.");return}
+ const s={name,mobile,cl,password:pw};students.push(s);save();currentUser={...s,role:"student"};updateUser();closeModal("registerModal");showPage("dashboard");showToast("Demo account එක සාර්ථකව සාදන ලදී.")
+}
+function login(){const mobile=document.getElementById("loginMobile").value.trim(),pw=document.getElementById("loginPassword").value;const s=students.find(x=>x.mobile===mobile&&x.password===pw);if(!s){showToast("Login details නිවැරදි නොවේ. Demo Student භාවිතා කරන්න.");return}currentUser={...s,role:"student"};updateUser();closeModal("loginModal");showToast("Welcome back!")}
+function demoLogin(role){if(role==="admin"){currentUser={name:"Platform Administrator",mobile:"",cl:"All Classes",role:"admin"}}else{currentUser={name:"Demo Student",mobile:"0771234567",cl:"2027 A/L Theory",role:"student"}}updateUser();closeModal("loginModal");showToast(role==="admin"?"Admin preview enabled":"Demo student access enabled")}
+function updateUser(){const logged=!!currentUser;document.getElementById("loginTop").style.display=logged?"none":"inline-block";document.getElementById("logoutTop").style.display=logged?"inline-block":"none";document.getElementById("topName").textContent=logged?currentUser.name:"Guest Student";document.getElementById("topRole").textContent=logged?(currentUser.role==="admin"?"Administrator":currentUser.cl):"Student Account";document.getElementById("topAvatar").textContent=logged?currentUser.name.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase():"GS";document.getElementById("adminNav").style.display=logged&&currentUser.role==="admin"?"flex":"none";document.getElementById("welcomeText").textContent=logged?`ආයුබෝවන් ${currentUser.name}! අදත් ඔබගේ Business Studies දැනුම වැඩිදියුණු කරගමු.`:"ආයුබෝවන්! අදත් ඔබගේ Business Studies දැනුම වැඩිදියුණු කරගමු.";document.getElementById("statClass").textContent=logged?currentUser.cl:"Not Assigned";document.getElementById("profileName").textContent=logged?currentUser.name:"Guest Student";document.getElementById("profileClass").textContent=logged?currentUser.cl:"No class selected";document.getElementById("profileFullName").value=logged?currentUser.name:"";document.getElementById("profileMobile").value=logged?currentUser.mobile:"";document.getElementById("profileAssignedClass").value=logged?currentUser.cl:"";document.getElementById("profileAvatar").textContent=logged?currentUser.name.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase():"GS";renderStats()}
+function logout(){currentUser=null;updateUser();showPage("dashboard");showToast("Logged out.")}
+function applyFor(type,index){if(!currentUser){openModal("loginModal");showToast("Application එකක් ඉදිරිපත් කිරීමට Login වන්න.");return}document.getElementById("appType").value=type;document.getElementById("appItem").value=index;document.getElementById("applicationTitle").textContent=type==="monthly"?"Monthly Package Application":"Lesson Pack Application";document.getElementById("appStudent").value=currentUser.name;document.getElementById("appPhone").value=currentUser.mobile||"";openModal("applicationModal")}
+function submitApplication(){if(!currentUser){showToast("Please login first.");return}const name=document.getElementById("appStudent").value.trim(),parent=document.getElementById("appParent").value.trim(),address=document.getElementById("appAddress").value.trim(),phone=document.getElementById("appPhone").value.trim(),file=document.getElementById("appReceipt").files[0];if(!name||!parent||!address||!phone||!file){showToast("කරුණාකර අවශ්‍ය විස්තර සහ receipt එක ලබාදෙන්න.");return}const type=document.getElementById("appType").value,idx=+document.getElementById("appItem").value,item=type==="monthly"?monthlyPackages[idx].name:lessonPacks[idx].name;appData.push({type,name,item,id:"APP-"+Date.now().toString().slice(-7),date:new Date().toLocaleDateString(),status:"Pending Review",phone});save();closeModal("applicationModal");renderApplications();renderAdmin();showToast("Application එක ඉදිරිපත් කරන ලදී. Status: Pending Review")}
+function renderApplications(){const a=appData.filter(x=>!currentUser||currentUser.role==="admin"||x.name===currentUser.name);const m=a.filter(x=>x.type==="monthly"),l=a.filter(x=>x.type==="lesson");document.getElementById("monthlyApplications").innerHTML=m.length?m.map(x=>`<tr><td>${x.item}</td><td>${x.date}</td><td>${x.id}</td><td><span class="pill amber">${x.status}</span></td></tr>`).join(""):'<tr><td colspan="4" class="empty">No applications yet.</td></tr>';document.getElementById("lessonApplications").innerHTML=l.length?l.map(x=>`<tr><td>${x.item}</td><td>${x.date}</td><td>${x.id}</td><td><span class="pill amber">${x.status}</span></td></tr>`).join(""):'<tr><td colspan="4" class="empty">No applications yet.</td></tr>'}
+function startQuiz(i){if(!currentUser){openModal("loginModal");showToast("Quiz එක ආරම්භ කිරීමට Login වන්න.");return}currentQuiz=i;const q=quizzes[i];document.getElementById("quizTitle").textContent=q.title;document.getElementById("quizContent").innerHTML=q.questions.map((x,j)=>`<div style="margin:16px 0"><b style="font-size:13px">${j+1}. ${x.q}</b>${x.o.map((o,k)=>`<label class="quiz-option"><input type="radio" name="q${j}" value="${k}"> ${o}</label>`).join("")}</div>`).join("")+`<button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="submitQuiz()">Submit Quiz</button>`;openModal("quizModal")}
+function submitQuiz(){const q=quizzes[currentQuiz];let score=0;q.questions.forEach((x,j)=>{const a=document.querySelector(`input[name="q${j}"]:checked`);if(a&&+a.value===x.a)score++});const percent=Math.round(score/q.questions.length*100);quizData.push({title:q.title,score,total:q.questions.length,percent,date:new Date().toLocaleDateString()});save();closeModal("quizModal");renderStats();showToast(`Quiz completed: ${score}/${q.questions.length} (${percent}%)`)}
+function openPaper(i){if(!currentUser){openModal("loginModal");showToast("Paper submit කිරීමට Login වන්න.");return}document.getElementById("paperItem").value=i;document.getElementById("paperTitle").textContent=papers[i].title;document.getElementById("paperStudent").value=currentUser.name;openModal("paperModal")}
+function submitPaper(){const file=document.getElementById("paperFile").files;if(!file.length){showToast("කරුණාකර answer sheet එක upload කරන්න.");return}const i=+document.getElementById("paperItem").value;paperData.push({title:papers[i].title,name:document.getElementById("paperStudent").value,id:"SUB-"+Date.now().toString().slice(-7),date:new Date().toLocaleDateString(),status:"Submitted",files:Array.from(file).map(f=>f.name)});save();closeModal("paperModal");renderStats();showToast("ඔබගේ paper submission එක සාර්ථකයි.")}
+function renderStats(){const q=quizData.length,p=paperData.length,avg=q?Math.round(quizData.reduce((a,b)=>a+b.percent,0)/q):null;document.getElementById("statQuiz").textContent=q;document.getElementById("statPapers").textContent=p;document.getElementById("statAverage").textContent=avg===null?"--":avg+"%";document.getElementById("scoreQuizzes").textContent=q;document.getElementById("scorePapers").textContent=p;document.getElementById("scoreAvg").textContent=avg===null?"--":avg+"%";document.getElementById("scoreProgress").style.width=(avg||0)+"%";document.getElementById("quizResults").innerHTML=q?quizData.map(x=>`<tr><td>${x.title}</td><td>${x.score}/${x.total}</td><td>${x.percent}%</td><td>${x.date}</td></tr>`).join(""):'<tr><td colspan="4" class="empty">No quiz attempts yet.</td></tr>';document.getElementById("paperSubmissions").innerHTML=p?paperData.map(x=>`<tr><td>${x.title}</td><td>${x.id}</td><td>${x.date}</td><td><span class="pill green">${x.status}</span></td></tr>`).join(""):'<tr><td colspan="4" class="empty">No submissions yet.</td></tr>'}
+function renderAdmin(){document.getElementById("adminStudents").textContent=students.length;document.getElementById("adminPending").textContent=appData.filter(x=>x.status==="Pending Review").length;document.getElementById("adminAttempts").textContent=quizData.length;document.getElementById("adminSubmissions").textContent=paperData.length;document.getElementById("adminStudentRows").innerHTML=students.length?students.map((s,i)=>`<tr><td>${s.name}</td><td>${s.mobile}</td><td><select onchange="changeStudentClass(${i},this.value)">${classes.map(c=>`<option ${s.cl===c?"selected":""}>${c}</option>`).join("")}</select></td><td><button class="text-link" onclick="showToast('Demo student record')">View</button></td></tr>`).join(""):'<tr><td colspan="4" class="empty">No registered students.</td></tr>';document.getElementById("adminApplicationRows").innerHTML=appData.length?appData.map((a,i)=>`<tr><td>${a.type}</td><td>${a.name}</td><td>${a.item}</td><td>${a.id}</td><td><select onchange="updateAppStatus(${i},this.value)"><option ${a.status==="Pending Review"?"selected":""}>Pending Review</option><option ${a.status==="Approved"?"selected":""}>Approved</option><option ${a.status==="Rejected"?"selected":""}>Rejected</option></select></td></tr>`).join(""):'<tr><td colspan="5" class="empty">No applications submitted.</td></tr>'}
+function changeStudentClass(i,c){students[i].cl=c;save();if(currentUser&&currentUser.mobile===students[i].mobile){currentUser.cl=c;updateUser()}showToast("Demo class assignment updated.")}
+function updateAppStatus(i,s){appData[i].status=s;save();renderApplications();renderAdmin();showToast("Application status updated: "+s)}
+init();updateUser();
+</script>
+</body>
+</html>'''
+
+path = Path("/mnt/data/BS_Hashan_Ranasinghe_LMS_Demo.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path} ({path.stat().st_size:,} bytes)")
